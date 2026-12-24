@@ -1,4 +1,4 @@
-# Contacts Flutter
+# Contacts
 
 A minimal Android contacts app with a pure-black interface and white accents.
 
@@ -9,4 +9,4 @@ A minimal Android contacts app with a pure-black interface and white accents.
 - Pull down on the list to refresh.
 - No favorites, no recents, no call history, and no extra tabs.
 
-The app requests read permission to display contacts and write permission when saving a new contact. The GitHub Actions workflow builds a release APK for arm64-v8a only and uploads it as an artifact.
+Native Kotlin app. Build with Java 17, the Android SDK and Gradle 9.5.1: `gradle -p android assembleRelease`. Release builds use the debug signing key.
