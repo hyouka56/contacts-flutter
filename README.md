@@ -9,4 +9,4 @@ A minimal Android contacts app with a pure-black interface and white accents.
 - Pull down on the list to refresh.
 - No favorites, no recents, no call history, and no extra tabs.
 
-Native Kotlin app. Build with Java 17, the Android SDK and Gradle 9.5.1: `gradle -p android assembleRelease`. Release builds use the debug signing key.
+Native Kotlin app. Build with Java 17, the Android SDK and Gradle 9.5.1: `gradle -p android assembleRelease`. CI signs release builds with the key in the `CONTACTS_*` repository secrets. Pushing a `v*` tag publishes a GitHub release.
