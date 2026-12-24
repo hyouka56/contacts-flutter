@@ -2,12 +2,14 @@ package com.hyouka56.contacts_flutter
 
 import android.Manifest
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextUtils
@@ -254,11 +256,7 @@ class MainActivity : Activity() {
                 addView(label("No phone numbers saved", 14f).apply { setPadding(0, dp(26), 0, dp(18)) })
             }
             contact.phones.forEach { number ->
-                addView(label(number, 17f, medium()).apply {
-                    setTextIsSelectable(true)
-                    background = box(Color.BLACK, 14, LINE)
-                    setPadding(dp(16), dp(15), dp(16), dp(15))
-                }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+                addView(phoneRow(number), LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
             }
         }
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
@@ -276,6 +274,31 @@ class MainActivity : Activity() {
         }
         dialog.show()
         dialog.window?.setLayout(-1, -2)
+    }
+
+    private fun phoneRow(number: String) = LinearLayout(this).apply {
+        gravity = Gravity.CENTER_VERTICAL
+        background = box(Color.BLACK, 14, LINE)
+        setPadding(dp(16), dp(4), dp(4), dp(4))
+        addView(label(number, 17f, medium()).apply { setTextIsSelectable(true) }, LinearLayout.LayoutParams(0, -2, 1f))
+        addView(icon(R.drawable.ic_phone).apply {
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            contentDescription = "Call $number"
+            setOnClickListener { dial(number) }
+        }, LinearLayout.LayoutParams(dp(48), dp(48)))
+    }
+
+    /** Opens the number in the user's own dialer, falling back to any dialer. */
+    private fun dial(number: String) {
+        val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null))
+        for (app in listOf("com.tomas.phone", "com.dailer.phone", null)) {
+            try {
+                startActivity(Intent(intent).setPackage(app))
+                return
+            } catch (_: ActivityNotFoundException) {
+            }
+        }
+        toast("No phone app found")
     }
 
     private fun confirmDelete(contact: Contact) {
